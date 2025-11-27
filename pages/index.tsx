@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -71,6 +72,31 @@ export default function Home() {
           >
             Documentation
           </a>
+        </div>
+        <div className="mt-12 flex w-full flex-col gap-4 rounded-2xl border border-dashed border-zinc-200 p-6 dark:border-zinc-800">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+              Error testing shortcuts
+            </p>
+            <p className="text-base text-zinc-700 dark:text-zinc-300">
+              Build the app (`npm run build && npm start`) and use these links
+              to preview custom error states.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/error-demo"
+              className="flex h-12 flex-1 items-center justify-center rounded-full bg-black text-white transition hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+            >
+              Trigger 500 Error
+            </Link>
+            <Link
+              href="/does-not-exist"
+              className="flex h-12 flex-1 items-center justify-center rounded-full border border-zinc-300 text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            >
+              Trigger 404 Error
+            </Link>
+          </div>
         </div>
       </main>
     </div>
